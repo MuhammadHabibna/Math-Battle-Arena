@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Battle Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Home Dashboard -->
+        <section id="home-dashboard" class="dashboard active">
+            <div class="dashboard-content">
+                <h1 class="main-title">MATH<br>BATTLE<br>ARENA</h1>
+                <p class="main-subtitle">Prove your skills. Defeat the CPU.</p>
+
+                <div class="mode-selection">
+                    <div class="mode-card" data-mode="tug">
+                        <div class="mode-icon">⚔️</div>
+                        <h3>TUG OF WAR</h3>
+                        <p>Battle for dominance!</p>
+                    </div>
+                    <div class="mode-card" data-mode="time">
+                        <div class="mode-icon">⏱️</div>
+                        <h3>TIME ATTACK</h3>
+                        <p>Race against 90s!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Arena (Hidden by default) -->
+        <div class="game-wrapper" id="game-wrapper" style="display: none;">
+            <header class="game-header">
+                <h2 id="game-mode-title">TUG OF WAR</h2>
+                <button id="back-home-btn" class="icon-btn">🏠</button>
+            </header>
+
+            <main class="game-arena">
+                <!-- Question Section -->
+                <section class="question-card">
+                    <div class="score-board">
+                        <span id="score-player">Wins: 0</span>
+                        <span id="score-cpu">CPU Wins: 0</span>
+                    </div>
+
+                    <div class="question-display" id="question-text">
+                        Get Ready!
+                    </div>
+
+                    <div class="input-area">
+                        <input type="number" id="answer-input" placeholder="?" autocomplete="off">
+                        <button id="pull-btn">PULL!</button>
+                    </div>
+
+                    <div class="feedback-message" id="feedback-text"></div>
+                </section>
+
+                <!-- Visualizer Section - TUG OF WAR -->
+                <section class="battleground">
+                    <div class="character player">
+                        <div class="avatar">YOU</div>
+                        <div class="char-label">Player</div>
+                        <!-- Combo UI -->
+                        <div class="combo-container" id="combo-container">
+                            <div class="combo-count" id="combo-count"></div>
+                            <div class="combo-label">COMBO</div>
+                        </div>
+                        <div class="force-indicator"></div>
+                    </div>
+
+                    <div class="rope-track">
+                        <div class="rope-line"></div>
+                        <div class="marker" id="rope-marker">
+                            <div class="marker-flag"></div>
+                        </div>
+                        <div class="danger-zone left"></div>
+                        <div class="danger-zone right"></div>
+                    </div>
+
+                    <div class="character cpu">
+                        <div class="avatar-wrapper">
+                            <svg class="timer-ring" width="70" height="70">
+                                <circle class="timer-bg" cx="35" cy="35" r="32"></circle>
+                                <circle class="timer-progress" cx="35" cy="35" r="32"></circle>
+                            </svg>
+                            <div class="avatar">CPU</div>
+                            <div id="cpu-timer-text" class="cpu-timer-text"></div>
+                        </div>
+                        <div class="char-label">Lawan</div>
+                        <div class="force-indicator"></div>
+                    </div>
+                </section>
+
+                <!-- Time Attack Visualizer -->
+                <section class="time-attack-arena" id="time-attack-arena" style="display: none;">
+                    <div class="time-display">
+                        <div class="time-label">TIME LEFT</div>
+                        <div class="time-value" id="time-value">90</div>
+                    </div>
+                    <div class="ta-score-display">
+                        <div class="score-label">SCORE</div>
+                        <div class="score-value" id="ta-score">0</div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Start Screen Overlay (Difficulty) -->
+            <div class="overlay" id="start-screen">
+                <div class="modal-content">
+                    <h2 id="modal-title">CHOOSE DIFFICULTY</h2>
+                    <div class="difficulty-buttons">
+                        <button class="diff-btn" data-diff="easy">EASY</button>
+                        <button class="diff-btn" data-diff="hard">HARD</button>
+                        <button class="diff-btn" data-diff="expert">EXPERT</button>
+                    </div>
+                    <button id="cancel-game-btn" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="overlay" id="game-over-modal">
+                <div class="modal-content">
+                    <h2 id="modal-title-end">VICTORY!</h2>
+                    <p id="modal-message">You pulled the rope to your side!</p>
+                    <button id="restart-btn">Play Again</button>
+                    <button id="home-btn" class="secondary-btn">Home Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danger Overlay -->
+    <div class="danger-overlay" id="danger-overlay"></div>
+    <!-- Fever Overlay -->
+    <div class="fever-overlay" id="fever-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
